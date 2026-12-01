@@ -169,7 +169,7 @@ if st.session_state.pending_date:
             quantity = st.number_input(
                 "Milk delivered (ml)",
                 min_value=1,
-                value=int(existing["quantity"]),
+               value=max(1, int(existing["quantity"] or st.session_state.daily_quantity)),
                 step=100
             )
 
